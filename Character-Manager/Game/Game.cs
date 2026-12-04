@@ -37,10 +37,14 @@ public class Game
             Console.WriteLine("No characters available.");
             return;
         }
+        Console.WriteLine("=========================");
+        Console.WriteLine("     Characters List     ");
+        Console.WriteLine("=========================");
         for (int i = 0; i < characters.Count; i++)
         {
             Console.WriteLine($"{i+1}- {characters[i].CharName}");
         }
+        Console.WriteLine("=========================");
     }
     public void CharacterDetails()
     {
@@ -85,5 +89,17 @@ public class Game
         }
 
         attacker.Attack(target);
+    }
+    public void HealCharacter()
+    {
+        Console.Write("Enter the name of the character that will be healed: ");
+        string name = Console.ReadLine();
+        Character character = FindCharacter(name);
+        if (character == null)
+        {
+            Console.WriteLine("Character not found. Did you enter the name correctly?");
+            return;            
+        }
+        character.Heal();
     }
 }

@@ -26,4 +26,64 @@ public class Game
             Console.WriteLine($"Character with name {name} not found.");
         }
     }
+    public Character FindCharacter(string name)
+    {
+        return characters.Find(character => character.CharName == name);
+    }
+    public void ListCharacters()
+    {
+        if (characters.Count == 0)
+        {
+            Console.WriteLine("No characters available.");
+            return;
+        }
+        for (int i = 0; i < characters.Count; i++)
+        {
+            Console.WriteLine($"{i+1}- {characters[i].CharName}");
+        }
+    }
+    public void CharacterDetails()
+    {
+        Console.Write("Enter the name of the character that you want to check the details: ");
+        string name = Console.ReadLine();
+        Character character = FindCharacter(name);
+        if (character == null)
+        {
+            Console.WriteLine("Character not found. Did you enter the name correctly?");
+            return;
+        }
+
+        Console.WriteLine("===========================");
+        Console.WriteLine("     Character Details     ");
+        Console.WriteLine("===========================");
+
+        Console.WriteLine($"Name: {character.CharName}");
+        Console.WriteLine($"Health: {character.CharHealth}");
+        Console.WriteLine($"Attack: {character.AttackPower}");
+        Console.WriteLine($"Defense: {character.DefensePower}");
+        Console.WriteLine($"Is Alive? {character.IsAlive}");
+
+    }
+    public void AttackCharacter()
+    {
+        Console.Write("Enter the attacker's name: ");
+        string attackerName = Console.ReadLine();
+        Character attacker = FindCharacter(attackerName);
+        if (attacker == null)
+        {
+            Console.WriteLine("Character not found. Did you enter the name correctly?");
+            return;
+        }
+        
+        Console.Write("Enter the name of the one who'll be attacked: ");
+        string targetName = Console.ReadLine();
+        Character target = FindCharacter(targetName);
+        if (target == null)
+        {
+            Console.WriteLine("Character not found. Did you enter the name correctly?");
+            return;
+        }
+
+        attacker.Attack(target);
+    }
 }

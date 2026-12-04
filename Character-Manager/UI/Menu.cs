@@ -9,11 +9,12 @@ public class Menu
             Console.WriteLine("===============================");
 
             Console.WriteLine("\n1. Create Character");
-            Console.WriteLine("2. List Characters");
-            Console.WriteLine("3. View Character Details");
-            Console.WriteLine("4. Attack Character");
-            Console.WriteLine("5. Heal Character");
-            Console.WriteLine("6. Exit");
+            Console.WriteLine("2. Remove Character");
+            Console.WriteLine("3. List Characters");
+            Console.WriteLine("4. View Character Details");
+            Console.WriteLine("5. Attack Character");
+            Console.WriteLine("6. Heal Character");
+            Console.WriteLine("7. Exit");
 
             Console.Write("\nSelect an option: ");
             

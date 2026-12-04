@@ -43,23 +43,23 @@ A simple console-based game developed in C# to create and manage characters, inc
    dotnet run
 
 ## Project Structure
+
+```text
 Character-Manager/
-│
 ├── CharacterManager/
 │   ├── Game/
-│   │   │
 │   │   ├── Game.cs
 │   │   └── Character.cs
 │   │
 │   ├── UI/
-│   │   │
 │   │   └── Menu.cs
-│   │   
+│   │
 │   ├── Program.cs
 │   └── Character-Manager.csproj
 │
 ├── .gitignore
 └── README.md
+```
 
 ## Concepts Practiced
 
